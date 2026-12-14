@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swiggy - Order Food Online</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f8f8f8;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #ffffff;
+            border-bottom: 2px solid #eeeeee;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #fc8019;
+            text-decoration: none;
+        }
+
+        .city-select {
+            padding: 6px 10px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+            font-size: 14px;
+            background-color: #fff7f0;
+        }
+
+        nav ul {
+            list-style-type: none;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #333333;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        nav ul li a:hover {
+            color: #fc8019;
+        }
+
+        .hero {
+            background-color: #fc8019;
+            color: #ffffff;
+            padding: 50px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .hero-text {
+            max-width: 550px;
+        }
+
+        .hero-text h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .hero-text p {
+            font-size: 17px;
+            margin-bottom: 25px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box input {
+            padding: 12px 15px;
+            width: 300px;
+            max-width: 100%;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            padding: 12px 22px;
+            background-color: #282c3f;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background-color: #111111;
+        }
+
+        .hero-image img {
+            width: 380px;
+            max-width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 4px solid #ffffff;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #282c3f;
+            margin-bottom: 8px;
+            border-left: 5px solid #fc8019;
+            padding-left: 12px;
+        }
+
+        .section-subtitle {
+            color: #666666;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .categories-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .category-card {
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            width: 180px;
+            flex-grow: 1;
+        }
+
+        .category-card:hover {
+            border-color: #fc8019;
+            background-color: #fff8f2;
+        }
+
+        .category-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            border: 2px solid #fc8019;
+        }
+
+        .category-card h3 {
+            font-size: 17px;
+            color: #282c3f;
+        }
+
+        .restaurant-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: space-between;
+        }
+
+        .restaurant-card {
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 10px;
+            width: 340px;
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        .restaurant-card:hover {
+            border-color: #fc8019;
+        }
+
+        .restaurant-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 16px;
+        }
+
+        .card-content h3 {
+            font-size: 19px;
+            color: #282c3f;
+            margin-bottom: 6px;
+        }
+
+        .rating {
+            display: inline-block;
+            background-color: #48c479;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .cuisine-text {
+            font-size: 14px;
+            color: #686b78;
+            margin-bottom: 10px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eeeeee;
+            padding-top: 12px;
+            margin-top: 10px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #282c3f;
+            font-size: 15px;
+        }
+
+        .order-btn {
+            background-color: #fc8019;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .order-btn:hover {
+            background-color: #e06b09;
+        }
+
+        .offers-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            margin-top: 15px;
+        }
+
+        .offers-table th,
+        .offers-table td {
+            border: 1px solid #cccccc;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .offers-table th {
+            background-color: #282c3f;
+            color: #ffffff;
+        }
+
+        .offers-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .coupon-badge {
+            background-color: #fff0e3;
+            color: #fc8019;
+            border: 1px dashed #fc8019;
+            padding: 4px 8px;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        .form-box {
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 10px;
+            padding: 25px;
+            max-width: 600px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        .submit-btn {
+            background-color: #fc8019;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #e06b09;
+        }
+
+        footer {
+            background-color: #282c3f;
+            color: #ffffff;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #fc8019;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="home">
+        <div class="logo-area">
+            <a href="#home" class="logo">Swiggy</a>
+            <label for="city" style="display: none;">Select City</label>
+            <select id="city" class="city-select">
+                <option value="delhi">New Delhi</option>
+                <option value="mumbai">Mumbai</option>
+                <option value="chandigarh" selected>Chandigarh</option>
+                <option value="bengaluru">Bengaluru</option>
+            </select>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#restaurants">Restaurants</a></li>
+                <li><a href="#offers">Offers</a></li>
+                <li><a href="#order">Quick Order</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Hungry? Order Food Online with Swiggy</h1>
+            <p>Delicious Indian meals, Biryani, Pizza, and street food delivered hot to your doorstep in 30 minutes.</p>
+
+            <form action="#restaurants" class="search-box">
+                <input type="text" placeholder="Search for biryani, dosa, pizza..." required>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Delicious Indian Food Platter">
+        </div>
+    </section>
+
+    <main>
+
+        <section id="categories" class="container">
+            <h2 class="section-title">Popular Food Categories</h2>
+            <p class="section-subtitle">Choose from your favourite Indian dishes</p>
+
+            <div class="categories-row">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80" alt="Biryani">
+                    <h3>Biryani</h3>
+                </div>
+
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80" alt="Pizza">
+                    <h3>Pizza</h3>
+                </div>
+
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=400&q=80" alt="Masala Dosa">
+                    <h3>Masala Dosa</h3>
+                </div>
+
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Burgers">
+                    <h3>Burgers</h3>
+                </div>
+
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400&q=80" alt="North Indian">
+                    <h3>North Indian</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="restaurants" class="container">
+            <h2 class="section-title">Top Restaurants Near You</h2>
+            <p class="section-subtitle">Best rated restaurants with fast delivery</p>
+
+            <div class="restaurant-list">
+
+                <div class="restaurant-card">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=400&q=80" alt="Hyderabadi Dum Biryani">
+                    <div class="card-content">
+                        <h3>Behrouz Biryani</h3>
+                        <span class="rating">4.5 ★ • 30 mins</span>
+                        <p class="cuisine-text">Hyderabadi Biryani, Kebabs, Mughlai</p>
+                        <div class="card-footer">
+                            <span class="price">₹350 for two</span>
+                            <a href="#order" class="order-btn">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="restaurant-card">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80" alt="Cheese Margherita Pizza">
+                    <div class="card-content">
+                        <h3>Domino's Pizza</h3>
+                        <span class="rating">4.3 ★ • 25 mins</span>
+                        <p class="cuisine-text">Paneer Pizza, Garlic Bread, Pasta</p>
+                        <div class="card-footer">
+                            <span class="price">₹400 for two</span>
+                            <a href="#order" class="order-btn">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="restaurant-card">
+                    <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=400&q=80" alt="South Indian Masala Dosa">
+                    <div class="card-content">
+                        <h3>Sagar Ratna</h3>
+                        <span class="rating">4.6 ★ • 20 mins</span>
+                        <p class="cuisine-text">Masala Dosa, Idli Sambar, Filter Coffee</p>
+                        <div class="card-footer">
+                            <span class="price">₹250 for two</span>
+                            <a href="#order" class="order-btn">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="restaurant-card">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Crispy Veg Burger">
+                    <div class="card-content">
+                        <h3>Burger King</h3>
+                        <span class="rating">4.2 ★ • 25 mins</span>
+                        <p class="cuisine-text">Crispy Veg Burger, Fries, Cold Coffee</p>
+                        <div class="card-footer">
+                            <span class="price">₹300 for two</span>
+                            <a href="#order" class="order-btn">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="restaurant-card">
+                    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80" alt="Samosa and Chaat">
+                    <div class="card-content">
+                        <h3>Haldiram's</h3>
+                        <span class="rating">4.4 ★ • 30 mins</span>
+                        <p class="cuisine-text">Chole Bhature, Raj Kachori, Gulab Jamun</p>
+                        <div class="card-footer">
+                            <span class="price">₹280 for two</span>
+                            <a href="#order" class="order-btn">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="restaurant-card">
+                    <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=400&q=80" alt="Paneer Butter Masala">
+                    <div class="card-content">
+                        <h3>Punjabi Dhaba</h3>
+                        <span class="rating">4.5 ★ • 35 mins</span>
+                        <p class="cuisine-text">Shahi Paneer, Dal Makhani, Butter Naan</p>
+                        <div class="card-footer">
+                            <span class="price">₹320 for two</span>
+                            <a href="#order" class="order-btn">Order Now</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="offers" class="container">
+            <h2 class="section-title">Today's Special Offers</h2>
+            <p class="section-subtitle">Use these coupon codes at checkout to save money</p>
+
+            <table class="offers-table">
+                <thead>
+                    <tr>
+                        <th>Coupon Code</th>
+                        <th>Discount Details</th>
+                        <th>Minimum Order</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="coupon-badge">WELCOME50</span></td>
+                        <td>Flat 50% OFF on your first Swiggy order</td>
+                        <td>₹199</td>
+                    </tr>
+                    <tr>
+                        <td><span class="coupon-badge">SWIGGY100</span></td>
+                        <td>Flat ₹100 OFF on Biryani &amp; North Indian Thalis</td>
+                        <td>₹399</td>
+                    </tr>
+                    <tr>
+                        <td><span class="coupon-badge">FREEDEL</span></td>
+                        <td>Free Home Delivery on all restaurants</td>
+                        <td>₹149</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="order" class="container">
+            <h2 class="section-title">Quick Food Order Form</h2>
+            <p class="section-subtitle">Fill out the details below to place an instant order</p>
+
+            <div class="form-box">
+                <form action="#home">
+                    <div class="form-group">
+                        <label for="fullname">Full Name:</label>
+                        <input type="text" id="fullname" name="fullname" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Mobile Number (+91):</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter 10-digit mobile number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dish">Select Dish:</label>
+                        <select id="dish" name="dish">
+                            <option value="biryani">Hyderabadi Dum Biryani - ₹249</option>
+                            <option value="pizza">Farmhouse Paneer Pizza - ₹299</option>
+                            <option value="dosa">Masala Dosa with Sambar - ₹149</option>
+                            <option value="thali">Special Punjabi Thali - ₹220</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Delivery Address:</label>
+                        <textarea id="address" name="address" rows="3" placeholder="House No, Street, Sector / Locality" required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Place Order Now</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p><strong>Swiggy</strong> — Food Delivery Website (1st Semester HTML &amp; CSS Project)</p>
+        <p>
+            <a href="#home">Home</a> |
+            <a href="#categories">Categories</a> |
+            <a href="#restaurants">Restaurants</a> |
+            <a href="#offers">Offers</a> |
+            <a href="#order">Quick Order</a>
+        </p>
+        <p>&copy; 2026 Swiggy India. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
